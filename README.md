@@ -1,33 +1,101 @@
 # AI Agent Workplace Website
 
-A professional sales website for an AI automation agency. It includes a React frontend, Node/Express backend, and Supabase-ready authentication and lead storage.
+A full-stack sales website for an AI automation agency. The application uses
+Supabase for authentication and lead data and separates the React frontend from
+the Express API.
 
-## Setup
+## Problem
 
-1. Install dependencies:
-   ```bash
-   npm run install:all
-   ```
+Present agency services and collect leads through a frontend and API that can
+use Supabase authentication and database services.
 
-2. Copy the environment examples:
-   ```bash
-   Copy-Item server/.env.example server/.env
-   Copy-Item client/.env.example client/.env
-   ```
+## Implemented Features
 
-3. Add your Supabase project URL and keys.
+- React frontend
+- Express REST API
+- Health endpoint
+- Supabase authentication route
+- Lead submission and retrieval routes
+- CORS and security headers
+- Environment templates
 
-4. Run the app:
-   ```bash
-   npm run dev
-   ```
+## Architecture
 
-Frontend: `http://localhost:5173`  
+```mermaid
+flowchart LR
+  Browser[React + Vite] --> API[Express API]
+  API --> Auth[Supabase Auth]
+  API --> Leads[(Supabase leads table)]
+```
+
+## Technology Stack
+
+- React
+- Vite
+- Node.js
+- Express.js
+- Supabase
+- Helmet and CORS
+
+## Directory Structure
+
+```text
+client/
+  src/
+  .env.example
+server/
+  src/
+    routes/
+    supabase.js
+    index.js
+  .env.example
+package.json
+```
+
+## Installation
+
+```bash
+npm run install:all
+cp server/.env.example server/.env
+cp client/.env.example client/.env
+```
+
+Create a Supabase project and set the required URL and keys in the environment
+files. Do not commit service-role or user credentials.
+
+## Environment Variables
+
+Server:
+
+```text
+PORT=4000
+CLIENT_ORIGIN=http://localhost:5173
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+```
+
+Client:
+
+```text
+VITE_API_URL=http://localhost:4000
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+## Run Locally
+
+```bash
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+
 Backend: `http://localhost:4000`
 
-## Supabase Tables
+## Database Setup
 
-Create a `leads` table:
+Create a `leads` table with the fields required by the application:
 
 ```sql
 create table leads (
@@ -41,4 +109,21 @@ create table leads (
 );
 ```
 
-Authentication uses Supabase Auth email/password. The backend exposes a profile endpoint for logged-in users.
+## Testing
+
+No automated tests are currently included.
+
+## Known Limitations
+
+- The current repository snapshot does not include a test suite.
+- Supabase schema setup is documented manually.
+- AI calling or autonomous agent behavior should not be inferred from the
+  repository name or description; the verified implementation is a sales
+  website with Supabase-backed routes.
+
+## Future Improvements
+
+- Add API and authentication integration tests
+- Add database migrations
+- Add CI build verification
+- Document deployment and production CORS configuration
